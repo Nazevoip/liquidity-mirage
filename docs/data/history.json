@@ -1,0 +1,13 @@
+[
+ {
+  "date": "2026-12-07",
+  "pools_checked": 122,
+  "reported_usd": 9051572193.3277,
+  "backed_usd": 137356602.66916808,
+  "mirage_usd": 8911760793.8559,
+  "thin_usd": 0,
+  "pools_mirage": 17,
+  "pools_thin": 0,
+  "mirage_share": 0.9845539099191121
+ }
+]

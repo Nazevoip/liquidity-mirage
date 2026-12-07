@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquidity Mirage: how much Solana pool liquidity is really there?</title>
+<meta name="description" content="A daily check of the Solana pools that report the most liquidity. We read each pool's vaults on Solana and value them at CoinGecko market prices.">
+<meta property="og:title" content="Liquidity Mirage">
+<meta property="og:description" content="How much of the liquidity Solana pools report is really there? A daily onchain check with CoinGecko market prices.">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./"><span class="dot" aria-hidden="true"></span>Liquidity Mirage</a>
+    <nav><a href="#pools">Pools</a><a href="#check">Check a pool</a><a href="#method">Method</a><a href="data/latest.json">JSON</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Daily check of Solana DEX pools · <span id="updated">loading…</span></p>
+    <h1>How much of the liquidity Solana pools report is <em>really there</em>?</h1>
+    <p class="lede">Screeners rank pools by reported liquidity. That number values each side of a pool at the pool's own last price, so a token nobody trades can make a pool look worth billions. We read every pool's vaults on Solana and value only the assets that have an independent <a href="https://www.coingecko.com/?utm_source=liquidity-mirage&utm_medium=referral">CoinGecko</a> market price.</p>
+    <div class="big" id="big" aria-live="polite"></div>
+    <p class="recap" id="recap"></p>
+    <div class="actions">
+      <button class="btn" id="copyRecap" type="button">Copy today's recap</button>
+      <a class="btn ghost" href="#check">Check any pool</a>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Today's totals"></section>
+
+  <section class="panel" id="sharePanel">
+    <div class="panel-head">
+      <h2>Where the reported liquidity sits</h2>
+      <p class="muted">Share of reported liquidity, by what the vaults hold. One bar per daily scan.</p>
+    </div>
+    <div id="history" class="history"></div>
+    <div class="legend" id="histLegend"></div>
+  </section>
+
+  <section class="panel" id="pools">
+    <div class="panel-head">
+      <h2>Pools, largest reported liquidity first</h2>
+      <div class="filters" role="tablist" aria-label="Filter pools">
+        <button role="tab" data-f="all" aria-selected="true">All</button>
+        <button role="tab" data-f="mirage" aria-selected="false">Mirage</button>
+        <button role="tab" data-f="thin" aria-selected="false">Mostly self-priced</button>
+        <button role="tab" data-f="backed" aria-selected="false">Backed</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="pools">
+        <thead><tr>
+          <th scope="col">Pool</th>
+          <th scope="col" class="num">Reported</th>
+          <th scope="col" class="num">Backed by priced assets</th>
+          <th scope="col" class="bar-col">Backed share</th>
+          <th scope="col">Verdict</th>
+          <th scope="col">Signals</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <button class="btn ghost more" id="more" type="button">Show more</button>
+    <p class="attr">Pool data, token data and prices: <a href="https://www.coingecko.com/en/api?utm_source=liquidity-mirage&utm_medium=referral">Powered by CoinGecko API</a>. On-chain pool data: <a href="https://www.geckoterminal.com/?utm_source=liquidity-mirage&utm_medium=referral">Source: GeckoTerminal</a>. Vault balances and token authorities: read from Solana mainnet.</p>
+  </section>
+
+  <section class="panel" id="check">
+    <div class="panel-head">
+      <h2>Check a pool</h2>
+      <p class="muted">Paste a Solana pool address (from GeckoTerminal, Raydium, Orca, Meteora or PumpSwap). Runs in your browser with free public endpoints.</p>
+    </div>
+    <form id="checkForm" class="check">
+      <label for="poolInput" class="sr">Pool address</label>
+      <input id="poolInput" placeholder="Pool address, e.g. BRZVcXFZR5W8KK6WEDgpo6BNbSSVDn2xdqCh9waDWGHy" autocomplete="off" spellcheck="false">
+      <button class="btn" type="submit">Check</button>
+    </form>
+    <div id="checkOut" aria-live="polite"></div>
+  </section>
+
+  <section class="panel prose" id="method">
+    <h2>Method</h2>
+    <ol>
+      <li><strong>Pick the pools.</strong> Every day we take the Solana pools with the most reported liquidity and volume from the CoinGecko API (Megafilter sorted by reserve, top pools, trending pools).</li>
+      <li><strong>Read the vaults on Solana.</strong> For each pool we read the token accounts that hold its two tokens, straight from Solana mainnet: accounts owned by the pool, or whose addresses are stored in the pool account. We keep the largest balance per token, because anyone can send tokens to a pool address.</li>
+      <li><strong>Price only what has a market.</strong> A side counts as backed when CoinGecko lists the token and has an aggregated market price for it. Tokens priced only by their own pools count as zero.</li>
+      <li><strong>Verdict.</strong> Backed share = priced value in the vaults ÷ reported liquidity. <span class="pill backed">Backed</span> at 35% or more (a normal pool of a new token against SOL sits near 50%). <span class="pill thin">Mostly self-priced</span> from 5% to 35%. <span class="pill mirage">Mirage</span> below 5%.</li>
+    </ol>
+    <h3>Signals</h3>
+    <ul>
+      <li><strong>Look-alike ticker</strong>: letters from other alphabets that read as a known ticker (for example Armenian, Cyrillic and Cherokee letters spelling “USDT”).</li>
+      <li><strong>Borrowed identity</strong>: an unlisted token that uses the name or ticker of a top-250 coin on CoinGecko (and is often priced like it).</li>
+      <li><strong>Copycat ticker</strong>: the token is not on CoinGecko, but a listed coin uses the same ticker with a different mint.</li>
+      <li><strong>Price gap</strong>: the pool prices a listed token more than 20% away from CoinGecko's market price.</li>
+      <li><strong>Few traders</strong>: more than $50,000 of 24h volume from fewer than 20 wallets.</li>
+      <li><strong>Few sellers</strong>: at least 200 wallets bought in 24h, but 5% or fewer as many sold.</li>
+      <li><strong>Empty vaults</strong>: the vaults hold under 1% of the reported number even at the pool's own prices, so the number is stale or the liquidity was withdrawn.</li>
+      <li><strong>Mint or freeze authority</strong>: an unlisted token whose supply can still grow, or whose holders can be frozen.</li>
+    </ul>
+    <h3>Limits</h3>
+    <ul>
+      <li>Liquidity in a concentrated pool can sit outside the current price, so “backed” is not the same as “tradable at this price”.</li>
+      <li>Tokens CoinGecko does not list count as zero, even when they are honest new tokens. A pool of two unlisted tokens is always a mirage here.</li>
+      <li>A pool whose vaults we cannot find is shown as unchecked and left out of the totals.</li>
+      <li>This is a data tool, not investment advice, and it does not say a token is a scam.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Built for the Long Tail hackathon (CoinGecko API × Superteam). Open source. Not affiliated with or endorsed by CoinGecko.</p>
+  <p><a href="https://www.coingecko.com/en/api?utm_source=liquidity-mirage&utm_medium=referral">Powered by CoinGecko API</a> · <a href="data/latest.json">Today's data (JSON)</a> · <a href="data/history.json">History (JSON)</a></p>
+</footer>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="lib.js?v=5"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>
