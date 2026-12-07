@@ -23,6 +23,7 @@
 
   let data = null;
   let filter = "all";
+  let which = "traded";
   let limit = 40;
   const open = new Set();
 
@@ -43,7 +44,13 @@
     const t = d.totals;
     const when = new Date(d.generated_at);
     $("#updated").textContent = "updated " + when.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }) + " UTC";
-    $("#big").innerHTML = `Of <span class="n">${money(t.reported_usd)}</span> reported in the ${t.pools_checked} pools we checked, <span class="n crit">${money(t.mirage_usd)}</span> (${pct(t.mirage_share)}) sits in pools that are less than 5% backed.`;
+    const L = d.leaderboard, A = d.above_biggest_backed;
+    if (L && L.pools_checked) {
+      $("#big").innerHTML = `The ${L.pools_checked} Solana pools with the most reported liquidity claim <span class="n crit">${money(L.reported_usd)}</span>. Their vaults hold <span class="n">${money(L.backed_usd)}</span> in assets with a market price.` +
+        (A ? `<span class="big2">${A.complete ? "" : "At least "}<span class="n">${A.pools.toLocaleString("en-US")}</span> pools report more liquidity than the largest backed pool we found (${esc(A.name)}, ${money(A.threshold_usd)}).</span>` : "");
+    } else {
+      $("#big").innerHTML = `Of <span class="n">${money(t.reported_usd)}</span> reported in the ${t.pools_checked} pools we checked, <span class="n crit">${money(t.mirage_usd)}</span> (${pct(t.mirage_share)}) sits in pools that are less than 5% backed.`;
+    }
     $("#recap").textContent = d.recap;
     $("#copyRecap").onclick = async () => {
       const text = d.recap + "\n\nOnchain check with CoinGecko market prices: " + location.href.split("#")[0];
@@ -53,7 +60,13 @@
   }
 
   function renderKpis(t) {
-    const k = [
+    const L = data && data.leaderboard;
+    const k = L && L.pools_checked ? [
+      [`Top ${L.pools_checked} by reported liquidity`, money(L.reported_usd), `${L.pools_mirage} of ${L.pools_checked} are mirages`],
+      ["Backed in those vaults", money(L.backed_usd), pct(L.reported_usd ? L.backed_usd / L.reported_usd : 0) + " of what they report"],
+      [`${t.pools_checked} most-traded pools`, money(t.reported_usd), "reported liquidity"],
+      ["Mirage share, most-traded", pct(t.mirage_share), `${t.pools_mirage} pools · ${money(t.mirage_usd)}`],
+    ] : [
       ["Pools checked", t.pools_checked, t.pools_unchecked ? `${t.pools_unchecked} more could not be read` : "vaults read on Solana"],
       ["Reported liquidity", money(t.reported_usd), "sum of reserve_in_usd"],
       ["Backed by priced assets", money(t.backed_usd), pct(t.reported_usd ? t.backed_usd / t.reported_usd : 0) + " of reported"],
@@ -96,7 +109,7 @@
     const w = share == null ? 0 : Math.min(1, share) * 100;
     const sigs = [...new Set(r.flags.map((f) => f.code))].map((c) => `<span class="sig">${SIG[c] || c}</span>`).join("");
     return `<tr class="row" data-pool="${esc(r.pool)}" tabindex="0" aria-expanded="${open.has(r.pool)}">
-      <td><div class="pname">${esc(r.name)}</div><div class="pdex">${esc(r.dex || "")}</div></td>
+      <td><div class="pname">${esc(r.name)}</div><div class="pdex">${esc(r.dex || "")}${r.reported_rank && which === "biggest" ? ` · #${r.reported_rank} by reported liquidity` : ""}</div></td>
       <td class="num">${money(r.reported_usd)}</td>
       <td class="num">${r.backed_usd == null ? "–" : money(r.backed_usd)}</td>
       <td><div class="sharetxt">${pct(share)}</div><div class="sharebar"><i style="width:${w}%;background:${COLOR[r.verdict]}"></i></div></td>
@@ -122,7 +135,9 @@
   }
 
   function renderRows() {
-    const list = data.pools.filter((r) => filter === "all" || r.verdict === filter);
+    const hasLists = data.pools.some((r) => r.lists);
+    document.querySelector(".lists").hidden = !hasLists;
+    const list = data.pools.filter((r) => (!hasLists || (r.lists || []).includes(which)) && (filter === "all" || r.verdict === filter));
     $("#rows").innerHTML = list.slice(0, limit).map(rowHTML).join("") || `<tr><td colspan="6" class="muted">No pools in this group today.</td></tr>`;
     $("#more").hidden = list.length <= limit;
     $("#rows").querySelectorAll("tr.row").forEach((tr) => {
@@ -132,9 +147,15 @@
     });
   }
 
-  document.querySelectorAll(".filters button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".verdicts button").forEach((b) => b.addEventListener("click", () => {
     filter = b.dataset.f; limit = 40;
-    document.querySelectorAll(".filters button").forEach((x) => x.setAttribute("aria-selected", x === b));
+    document.querySelectorAll(".verdicts button").forEach((x) => x.setAttribute("aria-selected", x === b));
+    renderRows();
+  }));
+  document.querySelectorAll(".lists button").forEach((b) => b.addEventListener("click", () => {
+    which = b.dataset.l; limit = 40;
+    document.querySelectorAll(".lists button").forEach((x) => x.setAttribute("aria-selected", x === b));
+    $("#poolsTitle").textContent = which === "biggest" ? "Pools with the most reported liquidity on Solana" : "Most-traded pools, largest reported liquidity first";
     renderRows();
   }));
   $("#more").addEventListener("click", () => { limit += 40; renderRows(); });

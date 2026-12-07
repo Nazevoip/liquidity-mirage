@@ -7,7 +7,7 @@
 <meta name="description" content="A daily check of the Solana pools that report the most liquidity. We read each pool's vaults on Solana and value them at CoinGecko market prices.">
 <meta property="og:title" content="Liquidity Mirage">
 <meta property="og:description" content="How much of the liquidity Solana pools report is really there? A daily onchain check with CoinGecko market prices.">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -43,8 +43,14 @@
 
   <section class="panel" id="pools">
     <div class="panel-head">
-      <h2>Pools, largest reported liquidity first</h2>
-      <div class="filters" role="tablist" aria-label="Filter pools">
+      <div>
+        <h2 id="poolsTitle">Most-traded pools, largest reported liquidity first</h2>
+        <div class="filters lists" role="tablist" aria-label="Which pools" hidden>
+          <button role="tab" data-l="traded" aria-selected="true">Most traded</button>
+          <button role="tab" data-l="biggest" aria-selected="false">Biggest reported</button>
+        </div>
+      </div>
+      <div class="filters verdicts" role="tablist" aria-label="Filter pools">
         <button role="tab" data-f="all" aria-selected="true">All</button>
         <button role="tab" data-f="mirage" aria-selected="false">Mirage</button>
         <button role="tab" data-f="thin" aria-selected="false">Mostly self-priced</button>
@@ -84,7 +90,7 @@
   <section class="panel prose" id="method">
     <h2>Method</h2>
     <ol>
-      <li><strong>Pick the pools.</strong> Every day we take the Solana pools with the most reported liquidity and volume from the CoinGecko API (Megafilter sorted by reserve, top pools, trending pools).</li>
+      <li><strong>Pick the pools.</strong> Every day we take two lists from the CoinGecko API: the 100 Solana pools with the most reported liquidity (Megafilter sorted by reserve), and the most-traded pools (Megafilter sorted by 24h volume, top pools, trending pools). We also count how many Solana pools report more liquidity than the largest backed pool we found.</li>
       <li><strong>Read the vaults on Solana.</strong> For each pool we read the token accounts that hold its two tokens, straight from Solana mainnet: accounts owned by the pool, or whose addresses are stored in the pool account. We keep the largest balance per token, because anyone can send tokens to a pool address.</li>
       <li><strong>Price only what has a market.</strong> A side counts as backed when CoinGecko lists the token and has an aggregated market price for it. Tokens priced only by their own pools count as zero.</li>
       <li><strong>Verdict.</strong> Backed share = priced value in the vaults ÷ reported liquidity. <span class="pill backed">Backed</span> at 35% or more (a normal pool of a new token against SOL sits near 50%). <span class="pill thin">Mostly self-priced</span> from 5% to 35%. <span class="pill mirage">Mirage</span> below 5%.</li>
@@ -116,7 +122,7 @@
 </footer>
 
 <div id="tip" class="tip" role="tooltip" hidden></div>
-<script src="lib.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="lib.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

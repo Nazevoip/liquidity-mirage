@@ -41,6 +41,8 @@ h1 em { font-style: normal; color: var(--accent); }
 .big { font-size: clamp(22px, 3vw, 30px); line-height: 1.3; max-width: 32ch; font-weight: 600; }
 .big .n { font-variant-numeric: tabular-nums; }
 .big .crit { color: var(--crit-ink); }
+.big2 { display: block; margin-top: 12px; font-size: .78em; font-weight: 500; color: var(--ink-2); }
+.lists { margin-top: 10px; }
 .recap { color: var(--ink-2); max-width: 75ch; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 .btn { background: var(--accent); color: #0d1a2b; border: 0; border-radius: 8px; padding: 10px 16px; font: 600 14px var(--sans); cursor: pointer; text-decoration: none; display: inline-block; }

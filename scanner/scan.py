@@ -18,8 +18,10 @@ import cg  # noqa: E402
 import solana  # noqa: E402
 
 MIN_RESERVE = float(os.environ.get("MIN_RESERVE_USD", "25000"))
-MAX_ONCHAIN = int(os.environ.get("MAX_ONCHAIN_POOLS", "250"))
-MEGA_PAGES = int(os.environ.get("MEGAFILTER_PAGES", "15"))
+MAX_ONCHAIN = int(os.environ.get("MAX_ONCHAIN_POOLS", "300"))  # cap for the most-traded list
+LEADER_PAGES = int(os.environ.get("LEADER_PAGES", "5"))     # 5 x 20 = top 100 by reported liquidity
+ACTIVE_PAGES = int(os.environ.get("ACTIVE_PAGES", "10"))    # 10 x 20 = top 200 by 24h volume
+COUNT_PAGES = int(os.environ.get("COUNT_PAGES", "250"))     # up to 5,000 pools when counting
 
 # Letters from other scripts that look like Latin capitals (subset of Unicode confusables).
 CONFUSABLE = {
@@ -57,24 +59,48 @@ def mint_of(rel):
 
 
 def collect_pools():
-    pools = {}
+    """Two lists of pools.
 
-    def add(d):
+    leaderboard: the Solana pools with the most reported liquidity (Megafilter, Analyst plan).
+    active: the pools people actually see and trade: most volume, most transactions, trending.
+    """
+    pools, leader, active = {}, [], []
+
+    def add(d, bucket):
         for p in d.get("data", []):
-            pools[p["attributes"]["address"]] = p
+            a = p["attributes"]["address"]
+            pools[a] = p
+            if a not in bucket:
+                bucket.append(a)
 
     if cg.MODE == "pro":
-        for page in range(1, MEGA_PAGES + 1):
-            add(cg.onchain("/pools/megafilter", networks="solana", sort="reserve_in_usd_desc", page=page))
-        for page in range(1, 6):
-            add(cg.onchain("/pools/megafilter", networks="solana", sort="h24_volume_usd_desc", page=page))
+        for page in range(1, LEADER_PAGES + 1):
+            add(cg.onchain("/pools/megafilter", networks="solana", sort="reserve_in_usd_desc", page=page), leader)
+        for page in range(1, ACTIVE_PAGES + 1):
+            add(cg.onchain("/pools/megafilter", networks="solana", sort="h24_volume_usd_desc", page=page), active)
     for page in range(1, 4):
-        add(cg.onchain("/networks/solana/trending_pools", page=page))
+        add(cg.onchain("/networks/solana/trending_pools", page=page), active)
     for page in range(1, 11 if cg.MODE != "pro" else 4):
-        add(cg.onchain("/networks/solana/pools", page=page, sort="h24_volume_usd_desc"))
+        add(cg.onchain("/networks/solana/pools", page=page, sort="h24_volume_usd_desc"), active)
     for page in range(1, 3):
-        add(cg.onchain("/networks/solana/pools", page=page, sort="h24_tx_count_desc"))
-    return pools
+        add(cg.onchain("/networks/solana/pools", page=page, sort="h24_tx_count_desc"), active)
+    return pools, leader, active
+
+
+def count_above(reserve_usd, max_pages):
+    """How many Solana pools report at least this much liquidity, and their reported total."""
+    n, total, page, complete = 0, 0.0, 1, False
+    while page <= max_pages:
+        d = cg.onchain("/pools/megafilter", networks="solana", sort="reserve_in_usd_desc",
+                       reserve_in_usd_min=int(reserve_usd), page=page)
+        rows = d.get("data", [])
+        n += len(rows)
+        total += sum(f(p["attributes"].get("reserve_in_usd")) for p in rows)
+        if len(rows) < 20:
+            complete = True
+            break
+        page += 1
+    return {"threshold_usd": reserve_usd, "pools": n, "reported_usd": total, "complete": complete}
 
 
 def collect_tokens(mints):
@@ -207,17 +233,49 @@ def analyse(p, tokens, prices, vaults, mints, symbols, tops=None):
     }
 
 
-def recap(day, rows, totals):
-    mir = [r for r in rows if r["verdict"] == "mirage"]
-    lines = [
-        f"{day}: the {totals['pools_checked']} Solana pools we checked report ${totals['reported_usd']:,.0f} of liquidity.",
-        f"${totals['mirage_usd']:,.0f} of it ({totals['mirage_share']:.0%}) sits in {len(mir)} pools where less than 5% is backed by assets with an independent CoinGecko price.",
-    ]
+def summarize(rows):
+    checked = [r for r in rows if r["verdict"] != "unchecked"]
+    rep = sum(r["reported_usd"] for r in checked)
+    t = {
+        "pools_checked": len(checked),
+        "pools_unchecked": len(rows) - len(checked),
+        "reported_usd": rep,
+        "backed_usd": sum(r["backed_usd"] or 0 for r in checked),
+        "mirage_usd": sum(r["reported_usd"] for r in checked if r["verdict"] == "mirage"),
+        "thin_usd": sum(r["reported_usd"] for r in checked if r["verdict"] == "thin"),
+        "pools_mirage": sum(1 for r in checked if r["verdict"] == "mirage"),
+        "pools_thin": sum(1 for r in checked if r["verdict"] == "thin"),
+    }
+    t["mirage_share"] = t["mirage_usd"] / rep if rep else 0
+    return t
+
+
+def money(v):
+    for unit, div in (("trillion", 1e12), ("billion", 1e9), ("million", 1e6)):
+        if abs(v) >= div:
+            return f"${v / div:,.1f} {unit}"
+    return f"${v:,.0f}"
+
+
+def recap(day, active_rows, totals, leader, above, biggest):
+    lines = [day + ":"]
+    if leader and leader["pools_checked"]:
+        lines.append(
+            f"the {leader['pools_checked']} Solana pools with the most reported liquidity claim {money(leader['reported_usd'])}; "
+            f"their vaults hold {money(leader['backed_usd'])} in assets with an independent CoinGecko price, and {leader['pools_mirage']} of them are mirages (under 5% backed)."
+        )
+    if above and biggest:
+        more = "" if above["complete"] else "at least "
+        lines.append(
+            f"{more}{above['pools']:,} pools report more liquidity than the largest backed pool we found ({biggest['name']} on {biggest['dex']}, {money(biggest['reported_usd'])})."
+        )
+    lines.append(
+        f"Among the {totals['pools_checked']} most-traded pools, {money(totals['mirage_usd'])} of {money(totals['reported_usd'])} reported ({totals['mirage_share']:.0%}) sits in {totals['pools_mirage']} mirage pools."
+    )
+    mir = [r for r in active_rows if r["verdict"] == "mirage"]
     if mir:
         top = max(mir, key=lambda r: r["reported_usd"])
-        lines.append(
-            f"Largest: {top['name']} on {top['dex']} reports ${top['reported_usd']:,.0f}; its vaults hold ${top['backed_usd']:,.0f} of independently priced assets."
-        )
+        lines.append(f"Largest of those: {top['name']} on {top['dex']} reports {money(top['reported_usd'])}; its vaults hold {money(top['backed_usd'] or 0)} of independently priced assets.")
     return " ".join(lines)
 
 
@@ -229,8 +287,8 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
 
     cg.log("mode:", cg.MODE)
-    pools = collect_pools()
-    cg.log("pools:", len(pools))
+    pools, leader_ids, active_ids = collect_pools()
+    cg.log("pools:", len(pools), "leaderboard:", len(leader_ids), "active:", len(active_ids))
     mints = set()
     for p in pools.values():
         mints.add(mint_of(p["relationships"]["base_token"]))
@@ -241,46 +299,54 @@ def main():
     tops = top_coins()
     cg.log("tokens:", len(tokens), "priced:", len(prices))
 
-    ranked = sorted(pools.values(), key=lambda p: f(p["attributes"].get("reserve_in_usd")), reverse=True)
-    ranked = [p for p in ranked if f(p["attributes"].get("reserve_in_usd")) >= MIN_RESERVE][:MAX_ONCHAIN]
+    active_ids = [a for a in active_ids if f(pools[a]["attributes"].get("reserve_in_usd")) >= MIN_RESERVE]
+    active_ids = sorted(active_ids, key=lambda a: f(pools[a]["attributes"].get("reserve_in_usd")), reverse=True)[:MAX_ONCHAIN]
+    to_check = list(dict.fromkeys(leader_ids + active_ids))
     pool_mints = set()
-    for p in ranked:
-        pool_mints.add(mint_of(p["relationships"]["base_token"]))
-        pool_mints.add(mint_of(p["relationships"]["quote_token"]))
+    for a in to_check:
+        pool_mints.add(mint_of(pools[a]["relationships"]["base_token"]))
+        pool_mints.add(mint_of(pools[a]["relationships"]["quote_token"]))
     minfo = solana.mint_info(pool_mints)
 
     rows = []
-    for i, p in enumerate(ranked):
+    for i, a in enumerate(to_check):
+        p = pools[a]
         pm = [mint_of(p["relationships"]["base_token"]), mint_of(p["relationships"]["quote_token"])]
         try:
-            vaults = solana.find_vaults(p["attributes"]["address"], pm)
+            vaults = solana.find_vaults(a, pm)
         except Exception as e:
-            cg.log("vault read failed", p["attributes"]["address"], e)
+            cg.log("vault read failed", a, e)
             vaults = {}
-        rows.append(analyse(p, tokens, prices, vaults, minfo, symbols, tops))
+        r = analyse(p, tokens, prices, vaults, minfo, symbols, tops)
+        r["lists"] = [name for name, ids in (("biggest", leader_ids), ("traded", active_ids)) if a in ids]
+        if a in leader_ids:
+            r["reported_rank"] = leader_ids.index(a) + 1
+        rows.append(r)
         if i % 25 == 0:
-            cg.log(f"checked {i + 1}/{len(ranked)}")
+            cg.log(f"checked {i + 1}/{len(to_check)}")
+    rows.sort(key=lambda r: r["reported_usd"], reverse=True)
 
-    checked = [r for r in rows if r["verdict"] != "unchecked"]
-    rep = sum(r["reported_usd"] for r in checked)
-    totals = {
-        "pools_checked": len(checked),
-        "pools_unchecked": len(rows) - len(checked),
-        "reported_usd": rep,
-        "backed_usd": sum(r["backed_usd"] or 0 for r in checked),
-        "mirage_usd": sum(r["reported_usd"] for r in checked if r["verdict"] == "mirage"),
-        "thin_usd": sum(r["reported_usd"] for r in checked if r["verdict"] == "thin"),
-        "pools_mirage": sum(1 for r in checked if r["verdict"] == "mirage"),
-        "pools_thin": sum(1 for r in checked if r["verdict"] == "thin"),
-    }
-    totals["mirage_share"] = totals["mirage_usd"] / rep if rep else 0
+    active_rows = [r for r in rows if "traded" in r["lists"]]
+    leader_rows = [r for r in rows if "biggest" in r["lists"]]
+    totals = summarize(active_rows)
+    leader = summarize(leader_rows) if leader_rows else None
+    backed = [r for r in rows if r["verdict"] == "backed"]
+    biggest = max(backed, key=lambda r: r["reported_usd"]) if backed else None
+    above = None
+    if cg.MODE == "pro" and biggest:
+        above = count_above(biggest["reported_usd"], COUNT_PAGES)
+        above["pool"] = biggest["pool"]
+        above["name"] = biggest["name"]
+        above["dex"] = biggest["dex"]
     day = now.strftime("%Y-%m-%d")
     out = {
         "generated_at": now.isoformat(timespec="seconds"),
         "data_mode": cg.MODE,
         "min_reserve_usd": MIN_RESERVE,
         "totals": totals,
-        "recap": recap(day, rows, totals),
+        "leaderboard": leader,
+        "above_biggest_backed": above,
+        "recap": recap(day, active_rows, totals, leader, above, biggest),
         "pools": rows,
         "calls": {"coingecko": cg.calls["count"], "solana_rpc": solana.calls["count"]},
     }
@@ -293,7 +359,12 @@ def main():
         with open(hist_path, encoding="utf-8") as fh:
             hist = json.load(fh)
     hist = [h for h in hist if h["date"] != day]
-    hist.append({"date": day, **{k: totals[k] for k in ("pools_checked", "reported_usd", "backed_usd", "mirage_usd", "thin_usd", "pools_mirage", "pools_thin", "mirage_share")}})
+    entry = {"date": day, **{k: totals[k] for k in ("pools_checked", "reported_usd", "backed_usd", "mirage_usd", "thin_usd", "pools_mirage", "pools_thin", "mirage_share")}}
+    if leader:
+        entry["leaderboard"] = {k: leader[k] for k in ("pools_checked", "reported_usd", "backed_usd", "pools_mirage")}
+    if above:
+        entry["pools_above_biggest_backed"] = above["pools"]
+    hist.append(entry)
     hist.sort(key=lambda h: h["date"])
     with open(hist_path, "w", encoding="utf-8") as fh:
         json.dump(hist, fh, ensure_ascii=False, indent=1)

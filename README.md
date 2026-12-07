@@ -12,7 +12,7 @@ Liquidity Mirage checks the Solana pools that report the most liquidity every da
 
 A pool where less than 5% of the reported liquidity is backed by independently priced assets is a **mirage**.
 
-Live site: https://nazevoip.github.io/liquidity-mirage/ · Daily data: [`docs/data/latest.json`](docs/data/latest.json) · History: [`docs/data/history.json`](docs/data/history.json)
+Live site: https://nazevoip.github.io/liquidity-mirage/ · Demo video (1:37): https://youtu.be/6iJfuSXQavg · Daily data: [`docs/data/latest.json`](docs/data/latest.json) · History: [`docs/data/history.json`](docs/data/history.json)
 
 ![Overview](docs/img/1-overview.png)
 ![A mirage pool, opened](docs/img/2-mirage-pool.png)
