@@ -18,16 +18,22 @@ Live site: https://nazevoip.github.io/liquidity-mirage/ · Demo video (1:37): ht
 ![A mirage pool, opened](docs/img/2-mirage-pool.png)
 ![Check a pool](docs/img/3-check-a-pool.png)
 
-## What it found on the first scan (7 Dec 2026)
+## What it found on the first scans (7 Dec 2026)
 
-The 122 Solana pools with at least $25,000 of reported liquidity among the top, trending and most-traded pools (keyless run, before Megafilter access):
+**The pools with the most reported liquidity** (Megafilter, Solana, sorted by `reserve_in_usd`):
 
-- They report **$9.05 billion** of liquidity. Vault balances worth **$137 million** have an independent CoinGecko price.
-- **$8.91 billion (98%) sits in 17 mirage pools.**
-- **Five pools of a "MONERO" token report $0.8–1.9 billion each.** The token uses Monero's name and ticker (XMR), is not listed on CoinGecko, and the pools price it close to the real XMR ($268–293 against $317). The real side of the largest one is 3,002 SOL (about $178,000).
-- **A "USDT / USDT" pool reports $883 million.** Both tickers are spelled with Armenian, Cyrillic and Cherokee letters; neither token is listed. 24h volume: $609 million from 9 wallets.
-- **An "ANSEM / USDC" pool reports $312 million** (found with *Check a pool*). Its USDC vault holds $25.69; 24h volume came from 2 wallets. The ticker belongs to another token.
-- **Eight PumpSwap pools still reported $86,000–$135,000 while their vaults were empty.** In each, 1,300–2,000 wallets bought in 24h and 14–28 sold.
+- The top **100 claim $332.5 billion**. Their vaults hold **$288,577** in assets with an independent CoinGecko price. **All 100 are mirages.**
+- **1,805 Solana pools report more liquidity than the largest backed pool we found** (PYUSD / USDC on Orca, $15.8 million). Together they claim about **$74 trillion**.
+- Examples: a "BTC / USDC" pool claims $7.8 billion with $22 of USDC in its vault; a "TRUMP / USDC" pool claims $9.5 billion with $0.11.
+
+**The most-traded pools** (Megafilter by 24h volume, top and trending pools; 120 with at least $25,000 reported):
+
+- They report **$9.06 billion**; **$8.93 billion (99%) sits in 19 mirage pools**.
+- **Five pools of a "MONERO" token report $0.8–1.9 billion each.** The token uses Monero's name and ticker (XMR), is not listed on CoinGecko, and the pools price it close to the real XMR. The real side of the largest one is about 3,000 SOL (about $178,000).
+- **A "USDT / USDT" pool reports $886 million.** Both tickers are spelled with Armenian, Cyrillic and Cherokee letters; neither token is listed. Its 24h volume came from 9 wallets.
+- **An "ANSEM / USDC" pool reports $312 million** (found with *Check a pool*). Its USDC vault holds $25.69. The ticker belongs to another token.
+- **Several PumpSwap pools still reported $86,000–$135,000 while their vaults were empty.** In each, 1,300–2,000 wallets bought in 24h and 14–28 sold.
+- The other 101 most-traded pools are backed, as expected: SOL / USDC, cbBTC, WIF, Fartcoin and so on.
 
 Numbers change with every scan; `docs/data/latest.json` has the evidence for each pool (vault accounts, amounts, prices).
 
@@ -41,7 +47,8 @@ Numbers change with every scan; `docs/data/latest.json` has the evidence for eac
 
 | Endpoint | What for |
 |---|---|
-| `/onchain/pools/megafilter?networks=solana&sort=reserve_in_usd_desc` | The pools that report the most liquidity (Analyst plan) |
+| `/onchain/pools/megafilter?networks=solana&sort=reserve_in_usd_desc` | The 100 pools that report the most liquidity, and (with `reserve_in_usd_min`) how many pools report more than the largest backed pool (Analyst plan) |
+| `/onchain/pools/megafilter?networks=solana&sort=h24_volume_usd_desc` | The most-traded pools |
 | `/onchain/networks/solana/pools`, `/trending_pools` | Pools with the most volume, transactions and attention |
 | `/onchain/networks/solana/tokens/multi/{addresses}` | Token symbol, name and `coingecko_coin_id` for both sides of every pool |
 | `/simple/price` | CoinGecko's aggregated market price for every listed token: the independent price we value vaults at |
