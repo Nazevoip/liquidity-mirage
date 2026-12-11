@@ -70,5 +70,23 @@
    "pools_mirage": 100
   },
   "pools_above_biggest_backed": 1768
+ },
+ {
+  "date": "2026-12-11",
+  "pools_checked": 122,
+  "reported_usd": 9042145654.019701,
+  "backed_usd": 178406514.59824583,
+  "mirage_usd": 8858817482.5117,
+  "thin_usd": 0,
+  "pools_mirage": 21,
+  "pools_thin": 0,
+  "mirage_share": 0.9797251472689447,
+  "leaderboard": {
+   "pools_checked": 100,
+   "reported_usd": 307949471668.3253,
+   "backed_usd": 88366.86913332822,
+   "pools_mirage": 100
+  },
+  "pools_above_biggest_backed": 1566
  }
 ]
