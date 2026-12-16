@@ -145,20 +145,20 @@
  },
  {
   "date": "2026-12-16",
-  "pools_checked": 142,
-  "reported_usd": 8655356099.3536,
-  "backed_usd": 179219451.36717853,
-  "mirage_usd": 8469723832.047,
-  "thin_usd": 1010332.2774,
+  "pools_checked": 130,
+  "reported_usd": 5583410109.5521,
+  "backed_usd": 179268696.88748506,
+  "mirage_usd": 5395357851.4818,
+  "thin_usd": 1114187.0613,
   "pools_mirage": 18,
-  "pools_thin": 1,
-  "mirage_share": 0.9785529023675337,
+  "pools_thin": 2,
+  "mirage_share": 0.9663194616944616,
   "leaderboard": {
    "pools_checked": 100,
-   "reported_usd": 277973742996.2488,
-   "backed_usd": 468087.71836426883,
+   "reported_usd": 272827392820.1116,
+   "backed_usd": 339239.46522616874,
    "pools_mirage": 100
   },
-  "pools_above_biggest_backed": 1299
+  "pools_above_biggest_backed": 1298
  }
 ]
