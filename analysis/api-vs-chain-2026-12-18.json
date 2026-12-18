@@ -1,0 +1,1926 @@
+{
+ "checked_at": "2026-12-18T18:35:56Z",
+ "scan": "2026-12-18T12:43:29+00:00",
+ "pools": [
+  {
+   "pool": "2J4Y8BeB9QoQYgbS3hE5MbxqJy73X8ayb3C9t8ibW6GT",
+   "name": "MONERO / SOL",
+   "reported_usd": 2021298365.4114,
+   "trades_1h": 8,
+   "api_balances": [
+    6469911.106376,
+    2205.572998384
+   ],
+   "vault_balances": [
+    6469911.106376,
+    2205.572998384
+   ],
+   "verdict_api": "mirage",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "5wraDB4VJvp722jD42MjY93Yu37YRrYHv4BMsaFLuVje",
+   "name": "MONERO / SOL",
+   "reported_usd": 1681436052.2951,
+   "trades_1h": 0,
+   "api_balances": [
+    6470326.552472,
+    6.972088194
+   ],
+   "vault_balances": [
+    6470326.552472,
+    6.972088194
+   ],
+   "verdict_api": "mirage",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "3rtGJ6ddGm4HTLZ54KbiD8rLMmhgCuDQnXnYYCedS3hG",
+   "name": "MONERO / SOL",
+   "reported_usd": 1682322840.3952,
+   "trades_1h": 0,
+   "api_balances": [
+    6470325.459232,
+    6.55495381
+   ],
+   "vault_balances": [
+    6470325.459233,
+    6.554953811
+   ],
+   "verdict_api": "mirage",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "EW8R1qiNw536sQQEsbnwszDtGfsuuYLBTHhAym4BGQtr",
+   "name": "MONERO / SOL",
+   "reported_usd": 1111568046.9627,
+   "trades_1h": 8,
+   "api_balances": [
+    3499869.50887,
+    2506.922335112
+   ],
+   "vault_balances": [
+    3499869.50887,
+    2506.922335112
+   ],
+   "verdict_api": "mirage",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "Dhdnyr5y8ugTS8t72SHRtLW35fUkCUWH7p5ZG6PviAJ2",
+   "name": "MONERO / USDC",
+   "reported_usd": 885474862.3332,
+   "trades_1h": 11,
+   "api_balances": [
+    2699999.998127,
+    54.402014
+   ],
+   "vault_balances": [
+    2699999.998127,
+    54.402014
+   ],
+   "verdict_api": "mirage",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "4qbfppTF771EpnHFbZJrKaXdgiAAddFqTKjMhjsEFN1a",
+   "name": "USOV / SOL",
+   "reported_usd": 120675957.9388,
+   "trades_1h": 2,
+   "api_balances": [
+    9969027784.7786,
+    202.210142283
+   ],
+   "vault_balances": [
+    9969027784.778603,
+    202.210142283
+   ],
+   "verdict_api": "mirage",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "87KAxa6xAVoot1ZPsGpa5junkKM5JZ8gVLNw9MMkUpAw",
+   "name": "NBC / USDC",
+   "reported_usd": 60305749.7769,
+   "trades_1h": 0,
+   "api_balances": [
+    9948364647.6548,
+    10102.064157
+   ],
+   "vault_balances": [
+    9948364647.654804,
+    10102.064157
+   ],
+   "verdict_api": "mirage",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "Gyv9RuzwSMfVzWhRSNXUHUETyRMGadQdkqp8WZ6gPJjh",
+   "name": "MCU / USDC",
+   "reported_usd": 19739231.112,
+   "trades_1h": 4,
+   "api_balances": [
+    9945230160.72759,
+    10061.098678
+   ],
+   "vault_balances": [
+    9945230160.727589,
+    10061.098678
+   ],
+   "verdict_api": "mirage",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "9RqDTfwCx2SgxsvKpspQHc38HUo3B6hRd3oR9JR966Ps",
+   "name": "USDG / USDC",
+   "reported_usd": 18608102.2248,
+   "trades_1h": 62,
+   "api_balances": [
+    6899602.286207,
+    11659776.128461
+   ],
+   "vault_balances": [
+    6899654.108714,
+    11659724.293599
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+   "name": "PYUSD / USDC",
+   "reported_usd": 15826081.2079,
+   "trades_1h": 69,
+   "api_balances": [
+    8217495.725785,
+    7580715.129539
+   ],
+   "vault_balances": [
+    8216572.993084,
+    7581638.046418
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+   "name": "SOL / USDC",
+   "reported_usd": 14399154.9421,
+   "trades_1h": 3384,
+   "api_balances": [
+    191139.778235917,
+    3335233.501433
+   ],
+   "vault_balances": [
+    190914.406519751,
+    3349497.830355
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "BCDdHonby65iduz3Ev3c9v5XjNkzyu5e56KRFHpBM4T9",
+   "name": "USD1 / USDC",
+   "reported_usd": 9931446.2275,
+   "trades_1h": 763,
+   "api_balances": [
+    8809348.577533,
+    1116048.529538
+   ],
+   "vault_balances": [
+    8809348.577533,
+    1116048.529538
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
+   "name": "SOL / USDC",
+   "reported_usd": 9348470.8087,
+   "trades_1h": 1857,
+   "api_balances": [
+    80994.306787474,
+    4675266.365858
+   ],
+   "vault_balances": [
+    80993.488185172,
+    4675313.763168
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
+   "name": "SOL / USDC",
+   "reported_usd": 5281266.709,
+   "trades_1h": 2730,
+   "api_balances": [
+    68398.137124174,
+    1318735.423584
+   ],
+   "vault_balances": [
+    68376.821044183,
+    1320554.020792
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "6fteKNvMdv7tYmBoJHhj1jx6rHcEwC6RdSEmVpyS613J",
+   "name": "syrupUSDC / USDC",
+   "reported_usd": 4987412.5421,
+   "trades_1h": 109,
+   "api_balances": [
+    2088028.932503,
+    2477975.577421
+   ],
+   "vault_balances": [
+    2088027.270442,
+    2477977.569529
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "3bC2e2RxcfvF9oP22LvbaNsVwoS2T98q6ErCRoayQYdq",
+   "name": "jellyjelly / SOL",
+   "reported_usd": 4471673.8526,
+   "trades_1h": 979,
+   "api_balances": [
+    29081401.350299,
+    38722.154536781
+   ],
+   "vault_balances": [
+    29108706.141997,
+    38685.922816686
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C",
+   "name": "ZEC / SOL",
+   "reported_usd": 4040138.1205,
+   "trades_1h": 419,
+   "api_balances": [
+    5316.98478686,
+    8640.838578255
+   ],
+   "vault_balances": [
+    5317.4855464,
+    8645.79911376
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
+   "name": "Fartcoin / SOL",
+   "reported_usd": 3949062.7004,
+   "trades_1h": 163,
+   "api_balances": [
+    28029337.797557,
+    34247.542045481
+   ],
+   "vault_balances": [
+    28033701.108737,
+    34242.224903845
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+   "name": "ANT / USDC",
+   "reported_usd": 3409264.1757,
+   "trades_1h": 688,
+   "api_balances": [
+    3458.483794,
+    2902444.168654
+   ],
+   "vault_balances": [
+    3405.234173,
+    2915409.140051
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
+   "name": "TRUMP / USDC",
+   "reported_usd": 3198866.8161,
+   "trades_1h": 107,
+   "api_balances": [
+    3302398.710922,
+    680511.865238
+   ],
+   "vault_balances": [
+    3302386.368693,
+    680521.241352
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx",
+   "name": "$WIF / SOL",
+   "reported_usd": 3266628.4788,
+   "trades_1h": 82,
+   "api_balances": [
+    14222866.673595,
+    28326.554553035
+   ],
+   "vault_balances": [
+    14222866.673595,
+    28326.554553035
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+   "name": "WETH / SOL",
+   "reported_usd": 2999317.204,
+   "trades_1h": 676,
+   "api_balances": [
+    275.44139201,
+    44677.140287512
+   ],
+   "vault_balances": [
+    275.44139201,
+    44677.140287512
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+   "name": "cbBTC / USDC",
+   "reported_usd": 2947070.8451,
+   "trades_1h": 1225,
+   "api_balances": [
+    43.33772835,
+    946579.57357
+   ],
+   "vault_balances": [
+    43.29786248,
+    948413.41635
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "HnhpJPJgBG2KwniMTNW8cVBHvk1hFog3RC3kjnyc23tD",
+   "name": "CARDS / USDC",
+   "reported_usd": 2603056.2425,
+   "trades_1h": 52,
+   "api_balances": [
+    12807206.51332,
+    765348.184685
+   ],
+   "vault_balances": [
+    12807206.51332,
+    765348.184685
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV",
+   "name": "CRCLx / USDC",
+   "reported_usd": 2636493.6735,
+   "trades_1h": 234,
+   "api_balances": [
+    25382.52423616,
+    1466171.470424
+   ],
+   "vault_balances": [
+    25358.02602205,
+    1467294.331891
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+   "name": "NVDAx / USDC",
+   "reported_usd": 2563127.2927,
+   "trades_1h": 391,
+   "api_balances": [
+    12667.88399762,
+    786278.522826
+   ],
+   "vault_balances": [
+    12703.61862816,
+    786280.082699
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
+   "name": "USELESS / SOL",
+   "reported_usd": 2367232.632,
+   "trades_1h": 93,
+   "api_balances": [
+    13227004.176681,
+    20532.945667131
+   ],
+   "vault_balances": [
+    13227004.176681,
+    20532.945667131
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "FjuBy7jjf9DXj9d3R7cHpvcnoFW2iQxf7F7P3vqx4Jza",
+   "name": "SPCX / USDC",
+   "reported_usd": 2304608.7425,
+   "trades_1h": 419,
+   "api_balances": [
+    5674.818809,
+    1442690.195523
+   ],
+   "vault_balances": [
+    5686.498315,
+    1441980.737752
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "GTHKH8s82ZR8GTSFZ1dUu6wfdxhy59wpMShxzG5zjiPm",
+   "name": "ZEC / USDC",
+   "reported_usd": 2130337.6918,
+   "trades_1h": 666,
+   "api_balances": [
+    2423.81993191,
+    518836.343932
+   ],
+   "vault_balances": [
+    2423.07990845,
+    519328.547033
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+   "name": "SOL / USDC",
+   "reported_usd": 2107221.6541,
+   "trades_1h": 617,
+   "api_balances": [
+    25877.869324751,
+    608956.056886
+   ],
+   "vault_balances": [
+    25909.725307875,
+    607054.133107
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "DPAU7wDyMXDgNAfzQYMfyNqmTjzcoRsSPA2LeGH71hgi",
+   "name": "SKHY / USDC",
+   "reported_usd": 2011621.0679,
+   "trades_1h": 198,
+   "api_balances": [
+    12362.492287,
+    373274.987471
+   ],
+   "vault_balances": [
+    12478.29802,
+    373274.987471
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "BofA2ViUSudPBTUms2KRuG6AHNeMawjNfwqTJDgx5BKW",
+   "name": "PUMP / SOL",
+   "reported_usd": 2034905.629,
+   "trades_1h": 5353,
+   "api_balances": [
+    340621060.527717,
+    19020.9399738
+   ],
+   "vault_balances": [
+    341088179.251595,
+    18998.895783692
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "DmAsjXoceoL5vTKZbYpTpXPo7MKm16FMfNMm3PJFiUha",
+   "name": "Ban / SOL",
+   "reported_usd": 1901252.6445,
+   "trades_1h": 247,
+   "api_balances": [
+    18674131.21742,
+    16484.283958608
+   ],
+   "vault_balances": [
+    18681830.50077,
+    16477.507320178
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5",
+   "name": "MU / USDC",
+   "reported_usd": 3272450.5986,
+   "trades_1h": 246,
+   "api_balances": [
+    1320.457743,
+    2193324.817352
+   ],
+   "vault_balances": [
+    1320.709816,
+    2193316.174001
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU",
+   "name": "USDC / USDT 0.01%",
+   "reported_usd": 1799120.7424,
+   "trades_1h": 66,
+   "api_balances": [
+    989366.556826,
+    807103.171832
+   ],
+   "vault_balances": [
+    989367.970019,
+    807101.757583
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "81GpCm4d13y8TozYtThabuSCLQN2o3bbrvDogXFPn8sA",
+   "name": "HYPE / SOL",
+   "reported_usd": 1682948.7956,
+   "trades_1h": 101,
+   "api_balances": [
+    4899.606974215,
+    23562.063446641
+   ],
+   "vault_balances": [
+    4924.969644856,
+    23533.29667547
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "31KrYUDzgEQhEgr1JSNVfHAknWACcF97CtUaU8enKQsy",
+   "name": "HYPE / SOL",
+   "reported_usd": 1800002.2781,
+   "trades_1h": 159,
+   "api_balances": [
+    6226.647976276,
+    24037.199634047
+   ],
+   "vault_balances": [
+    6226.647976278,
+    24037.199634049
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "BGm1tav58oGcsQJehL9WXBFXF7D27vZsKefj4xJKD5Y",
+   "name": "SOL / USDC",
+   "reported_usd": 1711582.1233,
+   "trades_1h": 105,
+   "api_balances": [
+    23629.628888975,
+    342600.424449
+   ],
+   "vault_balances": [
+    23629.628888975,
+    342600.424447
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "GUWFT7bbLphGrcpAPnnEnBbe1uErv9e6LLC2qPx2wZy1",
+   "name": "BIRB / USDC",
+   "reported_usd": 1601490.151,
+   "trades_1h": 705,
+   "api_balances": [
+    5361830.684877,
+    1196630.885001
+   ],
+   "vault_balances": [
+    5368283.360963,
+    1196149.438324
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+   "name": "WBTC / SOL",
+   "reported_usd": 1699634.9524,
+   "trades_1h": 1121,
+   "api_balances": [
+    20.55929951,
+    13009.440135418
+   ],
+   "vault_balances": [
+    20.57308813,
+    12998.051937577
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
+   "name": "TROLL / SOL",
+   "reported_usd": 1586910.813,
+   "trades_1h": 33,
+   "api_balances": [
+    40384721.442593,
+    13730.48614318
+   ],
+   "vault_balances": [
+    40382669.092219,
+    13731.188975953
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "7ZMqgpyikCTSbQSDnJit36Bwg215sm4fpDapksPnYi3q",
+   "name": "USQR / SOL",
+   "reported_usd": 542723.5152,
+   "trades_1h": 2562,
+   "api_balances": [
+    3776487.673538,
+    4677.371931168
+   ],
+   "vault_balances": [
+    3776224.641756,
+    4677.700526597
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "3d23L2hZvkBuXvehp96Zp49GQsjqZaWdJGDEKiykoesa",
+   "name": "GTFS / SOL",
+   "reported_usd": 493406.2475,
+   "trades_1h": 2552,
+   "api_balances": [
+    4161207.333094,
+    4249.365131554
+   ],
+   "vault_balances": [
+    4160896.943967,
+    4249.774842512
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "7ubS3GccjhQY99AYNKXjNJqnXjaokEdfdV915xnCb96r",
+   "name": "cbBTC / USDC",
+   "reported_usd": 1215091.2068,
+   "trades_1h": 282,
+   "api_balances": [
+    13.14860145,
+    610526.022009
+   ],
+   "vault_balances": [
+    13.17489891,
+    609319.316027
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2",
+   "name": "RAY / SOL 0.05%",
+   "reported_usd": 1147679.9691,
+   "trades_1h": 1503,
+   "api_balances": [
+    238809.131312,
+    14603.645628866
+   ],
+   "vault_balances": [
+    238760.30852,
+    14604.728746257
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "4v8ufj8Hj7UvFgtofQJAtzUud5xomwZfEqfCTHZ4wM72",
+   "name": "cbBTC / WBTC",
+   "reported_usd": 1197945.3529,
+   "trades_1h": 847,
+   "api_balances": [
+    19.78492422,
+    6.2668434
+   ],
+   "vault_balances": [
+    19.81357311,
+    6.23823473
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
+   "name": "CATE / SOL",
+   "reported_usd": 1179732.7203,
+   "trades_1h": 56,
+   "api_balances": [
+    33984129.598104,
+    10184.910891776
+   ],
+   "vault_balances": [
+    33962348.324875,
+    10191.467229886
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
+   "name": "USDT / USDC",
+   "reported_usd": 1085304.3554,
+   "trades_1h": 3212,
+   "api_balances": [
+    975657.061265,
+    110614.653971
+   ],
+   "vault_balances": [
+    975536.262892,
+    111008.865155
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+   "name": "ACT / SOL",
+   "reported_usd": 1000422.4406,
+   "trades_1h": 161,
+   "api_balances": [
+    61885493.115203,
+    8676.197428434
+   ],
+   "vault_balances": [
+    61885493.115203,
+    8676.197428434
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+   "name": "STONK / SOL",
+   "reported_usd": 966460.1329,
+   "trades_1h": 133,
+   "api_balances": [
+    8159079.81304058,
+    7938.62411718
+   ],
+   "vault_balances": [
+    8155364.274065172,
+    7942.62411718
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "4AZRPNEfCJ7iw28rJu5aUyeQhYcvdcNm8cswyL51AY9i",
+   "name": "Pnut / SOL",
+   "reported_usd": 917263.1793,
+   "trades_1h": 21,
+   "api_balances": [
+    70537390.517121,
+    7932.908908807
+   ],
+   "vault_balances": [
+    70537390.517121,
+    7932.908908807
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "AN7aJR1s6wYtz6ZZea8euM1HCiP9o7wZ6p8PLWSzPyZP",
+   "name": "MCU / SOL",
+   "reported_usd": 1102.0653,
+   "trades_1h": 1,
+   "api_balances": [
+    969697898.716223,
+    0.770626666
+   ],
+   "vault_balances": [
+    965326622.114152,
+    0.854007334
+   ],
+   "verdict_api": "mirage",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "6TDsnekY9XkqKaHVcXYqawsdcrw12u2xP4VTxb2ymQXF",
+   "name": "DOF / SOL",
+   "reported_usd": 683056.2417,
+   "trades_1h": 4059,
+   "api_balances": [
+    2986374.962571,
+    5889.45578966
+   ],
+   "vault_balances": [
+    2986332.888235,
+    5889.539452267
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "FnzKY6x7entQ1eR3D225dQyT7ybfka4PskBMQhb8L3CC",
+   "name": "ANSEM / SOL",
+   "reported_usd": 657579.5502,
+   "trades_1h": 154,
+   "api_balances": [
+    19932691.976994,
+    5704.482148737
+   ],
+   "vault_balances": [
+    19932692.582639,
+    5704.481975888
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "F4qLFdiUxBDLivDcXaTDzJsuqZn8LHDmWs3fFq5PSyAe",
+   "name": "NBC / SOL",
+   "reported_usd": 559033.6267,
+   "trades_1h": 1566,
+   "api_balances": [
+    3648090.669746,
+    4830.982160342
+   ],
+   "vault_balances": [
+    3647756.958884,
+    4831.437225148
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+   "name": "CLAUDIA / SOL",
+   "reported_usd": 520127.3446,
+   "trades_1h": 567,
+   "api_balances": [
+    21344291.782522,
+    4483.233652765
+   ],
+   "vault_balances": [
+    21376234.385556,
+    4476.546638771
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "ArisQNcbjXPJD7RgPRvysatX3xcfHPTbcTkfD8kDoZ9i",
+   "name": "EURC / USDC",
+   "reported_usd": 473478.9364,
+   "trades_1h": 528,
+   "api_balances": [
+    358345.275775,
+    90022.956064
+   ],
+   "vault_balances": [
+    359348.139254,
+    88951.136121
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+   "name": "SOL / USDC",
+   "reported_usd": 484141.6605,
+   "trades_1h": 6906,
+   "api_balances": [
+    7086.481198206,
+    74189.09707
+   ],
+   "vault_balances": [
+    7081.413375005,
+    74487.175432
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "3nMFwZXwY1s1M5s8vYAHqd4wGs4iSxXE4LRoUMMYqEgF",
+   "name": "SOL / USDT 0.01%",
+   "reported_usd": 462010.7475,
+   "trades_1h": 3479,
+   "api_balances": [
+    6171.745425317,
+    104704.31055
+   ],
+   "vault_balances": [
+    6170.655082994,
+    104767.371013
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
+   "name": "SI / NVDAx",
+   "reported_usd": 440901.2734,
+   "trades_1h": 9,
+   "api_balances": [
+    17507919.871319,
+    1584.57994726
+   ],
+   "vault_balances": [
+    17507919.871319,
+    1589.04861252
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "BwNJma5cJzn9jobrsc4d7UuWHekjai1B7oUdRzRnVqAM",
+   "name": "SOL / USDC",
+   "reported_usd": 420665.5074,
+   "trades_1h": 373,
+   "api_balances": [
+    3798.444601193,
+    199735.696573
+   ],
+   "vault_balances": [
+    2351.034147854,
+    283387.070498
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "7DyH4hFA9KY2Uf3ZC2fUGP9ATsLqAEq3pUpyJPA2Mjft",
+   "name": "SOL / USDC",
+   "reported_usd": 420912.4164,
+   "trades_1h": 182,
+   "api_balances": [
+    3774.959039701,
+    201082.593467
+   ],
+   "vault_balances": [
+    2351.034147854,
+    283387.070498
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+   "name": "ANT / SOL",
+   "reported_usd": 370954.8205,
+   "trades_1h": 335,
+   "api_balances": [
+    201.728484,
+    5905.773531945
+   ],
+   "vault_balances": [
+    201.728484,
+    5905.773531945
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "4pCZCVEiYyT4efNdXUdL2tJF8VGMgiMXrZWq6FiNXhRw",
+   "name": "SPYx / USDC",
+   "reported_usd": 304969.8941,
+   "trades_1h": 1010,
+   "api_balances": [
+    205.74919734,
+    153667.853604
+   ],
+   "vault_balances": [
+    206.81442671,
+    154353.788997
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8",
+   "name": "HYPE / SOL",
+   "reported_usd": 283023.2976,
+   "trades_1h": 364,
+   "api_balances": [
+    1258.707757178,
+    3463.204092701
+   ],
+   "vault_balances": [
+    1258.679379031,
+    3463.23626793
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "4kdxjt8pKEW4qV4ji4HANixwswDJw3Egn8L4x2BEWQqT",
+   "name": "WBTC / SOL",
+   "reported_usd": 296167.8797,
+   "trades_1h": 861,
+   "api_balances": [
+    3.57780222,
+    2269.3871614
+   ],
+   "vault_balances": [
+    3.61682485,
+    2238.348202575
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj",
+   "name": "SOL / USDC 0.01%",
+   "reported_usd": 272023.0483,
+   "trades_1h": 2635,
+   "api_balances": [
+    4139.876160281,
+    32230.988024
+   ],
+   "vault_balances": [
+    4140.083707736,
+    32219.00174
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+   "name": "Punch / SOL",
+   "reported_usd": 257471.5783,
+   "trades_1h": 440,
+   "api_balances": [
+    100918315.620185,
+    2222.047134622
+   ],
+   "vault_balances": [
+    102177739.286883,
+    2194.876144279
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "9XVKRT2D53LEDyA5jyhBLMEv23kw91iNrXBzvghUDfT9",
+   "name": "MU / USDC",
+   "reported_usd": 234914.865,
+   "trades_1h": 198,
+   "api_balances": [
+    181.33139,
+    88811.281756
+   ],
+   "vault_balances": [
+    194.682025,
+    78115.721519
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "AZaaQaRhp1ys9VaJBRZYbmPz3JSBSp7m8cSSrLBn4BP9",
+   "name": "EPIK / SOL",
+   "reported_usd": 236908.975,
+   "trades_1h": 18,
+   "api_balances": [
+    66761380.999096,
+    2049.914339201
+   ],
+   "vault_balances": [
+    66761380.999096,
+    2049.914339201
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "FpPP9PDMPSTEwpX1ykS5QEkA5MSrEuWzV55hoWG3pKoN",
+   "name": "USDT / USDC",
+   "reported_usd": 200627.7691,
+   "trades_1h": 147,
+   "api_balances": [
+    93820.833646,
+    105912.349056
+   ],
+   "vault_balances": [
+    94335.035521,
+    103588.881992
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "HDhWhQCBrSh9xNWmNtsTi86eWj3yCoEiaRodjgNydo1b",
+   "name": "cbBTC / SOL",
+   "reported_usd": 219013.3073,
+   "trades_1h": 307,
+   "api_balances": [
+    3.66614168,
+    869.736500057
+   ],
+   "vault_balances": [
+    3.66620116,
+    869.689258902
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+   "name": "mihao / SOL",
+   "reported_usd": 230279.4992,
+   "trades_1h": 211,
+   "api_balances": [
+    32163406.492609,
+    1981.248672419
+   ],
+   "vault_balances": [
+    32160979.849385,
+    1981.399822258
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1",
+   "name": "AgenC / SOL",
+   "reported_usd": 217909.6931,
+   "trades_1h": 487,
+   "api_balances": [
+    36975857.725341,
+    1880.893934373
+   ],
+   "vault_balances": [
+    36999721.894216,
+    1879.682757145
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "J2gBtnqvzBkWEeNHKrph5WRckxD1waWhVEjRUrUhGhjc",
+   "name": "cbBTC / USDC",
+   "reported_usd": 211798.6519,
+   "trades_1h": 394,
+   "api_balances": [
+    2.66453978,
+    88520.457673
+   ],
+   "vault_balances": [
+    2.72872532,
+    85591.968097
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+   "name": "Bonk / SOL",
+   "reported_usd": 208231.5793,
+   "trades_1h": 622,
+   "api_balances": [
+    67715261764.9761,
+    1281.750032549
+   ],
+   "vault_balances": [
+    67715170705.86532,
+    1281.753145407
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "7jhhyxPUKpu42hPGSYwgMXbR2dtVJHKhs8DW3sAAgAvX",
+   "name": "ONYC / USDC",
+   "reported_usd": 235083.4899,
+   "trades_1h": 324,
+   "api_balances": [
+    83793.611062973,
+    136181.188143
+   ],
+   "vault_balances": [
+    83788.403814052,
+    136198.461112
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+   "name": "ANT / USDC",
+   "reported_usd": 209827.8036,
+   "trades_1h": 1495,
+   "api_balances": [
+    153.546752,
+    187153.063077
+   ],
+   "vault_balances": [
+    140.550119,
+    189105.410097
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+   "name": "JOB / SOL",
+   "reported_usd": 182595.0384,
+   "trades_1h": 835,
+   "api_balances": [
+    42123682.101357,
+    1573.014755596
+   ],
+   "vault_balances": [
+    42224915.606609,
+    1569.253135644
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "FJk9sajdc2Q4heRPPu3yLzkmf2ZByZkpiHQLv9e2bn5A",
+   "name": "FLOAT / SOL",
+   "reported_usd": 171827.8768,
+   "trades_1h": 22,
+   "api_balances": [
+    72349931.527743,
+    1503.842628699
+   ],
+   "vault_balances": [
+    72349931.527743,
+    1503.842628699
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "FVGTd1d9B14Pru6siQvPaHtAp1qmDKjthZgK6aBoU5r9",
+   "name": "SKYNET / ANTHRP",
+   "reported_usd": 152260.0936,
+   "trades_1h": 15,
+   "api_balances": [
+    38776406.166053,
+    77.935659718
+   ],
+   "vault_balances": [
+    38776406.166053,
+    779.35659718
+   ],
+   "verdict_api": "thin",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "DRAf8QxQY86h7yeHdo9GytXAF6GoTTT8oZjknwXV6dCS",
+   "name": "PENGUIN / SOL",
+   "reported_usd": 157128.294,
+   "trades_1h": 68,
+   "api_balances": [
+    99461090.445434,
+    1357.868158204
+   ],
+   "vault_balances": [
+    99458930.917617,
+    1357.898018508
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "Y2o6Fug8ouTjE9TsuXrttCtdrkExoT3f8XvcnRi26KW",
+   "name": "AGE / SOL",
+   "reported_usd": 0.00170784907,
+   "trades_1h": 0,
+   "api_balances": [
+    27.118663,
+    1e-09
+   ],
+   "vault_balances": [
+    0.068699,
+    3.0001e-05
+   ],
+   "verdict_api": "reports nothing",
+   "verdict_chain": "reports nothing"
+  },
+  {
+   "pool": "DA4pM4xSDY4M9V4CgAKKBVH1pw1yscTQQa5nEkGHuKpt",
+   "name": "OTC / SOL",
+   "reported_usd": 152064.4564,
+   "trades_1h": 28,
+   "api_balances": [
+    76645450.641101,
+    1303.090190773
+   ],
+   "vault_balances": [
+    76657140.092313,
+    1302.880286457
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "BZ2ALuLdEHWGMPE44Q2eSaMj4hxyVabm8HGrqMgpX188",
+   "name": "GTFS / SOL",
+   "reported_usd": 149735.0033,
+   "trades_1h": 0,
+   "api_balances": [
+    181240.271029,
+    1316.816790545
+   ],
+   "vault_balances": [
+    9.5e-05,
+    6.52e-07
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "j3QGrmz521wRa2VWt6pKqAw7BBKHNFg66BLE6ePtNX1",
+   "name": "Epstein / SOL",
+   "reported_usd": 149187.6065,
+   "trades_1h": 0,
+   "api_balances": [
+    9e-06,
+    3.0005e-05
+   ],
+   "vault_balances": [
+    0.240641,
+    1e-09
+   ],
+   "verdict_api": "mirage",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "CbKy3PzQogvsYe5TyBPd2edUYVJrtXf1KXmQE2WGzK9n",
+   "name": "NOAH / SOL",
+   "reported_usd": 153852.9362,
+   "trades_1h": 143,
+   "api_balances": [
+    24301072.577625,
+    1789.971117069
+   ],
+   "vault_balances": [
+    24301072.577625,
+    1789.971117069
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "9nq3LrVLbZLPozCStfyD5hn455VgH5XcAWSTkSQqtaUX",
+   "name": "BYTE / SOL",
+   "reported_usd": 0.00164447039284986,
+   "trades_1h": 0,
+   "api_balances": [
+    1.1e-05,
+    3.0006e-05
+   ],
+   "vault_balances": [
+    0.300811,
+    1e-09
+   ],
+   "verdict_api": "reports nothing",
+   "verdict_chain": "reports nothing"
+  },
+  {
+   "pool": "53U2PE37eWha6jssZUeEtUwbo2XczfazakLU625KFcDg",
+   "name": "GTFS / SOL",
+   "reported_usd": 144051.6772,
+   "trades_1h": 0,
+   "api_balances": [
+    169862.29372,
+    1247.302853569
+   ],
+   "vault_balances": [
+    3.9e-05,
+    2.82e-07
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
+   "name": "TWO / SOL",
+   "reported_usd": 146188.1504,
+   "trades_1h": 307,
+   "api_balances": [
+    30716037.981461,
+    1252.390837984
+   ],
+   "vault_balances": [
+    30491543.276388,
+    1261.761076508
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "4R8CiMnJWDNoes3fQi1ccPFJygPXazaHaWpHrN3rZeNj",
+   "name": "JEANPHIL / SOL",
+   "reported_usd": 146556.1124,
+   "trades_1h": 23,
+   "api_balances": [
+    54051346.779391,
+    1257.684161197
+   ],
+   "vault_balances": [
+    53669223.583126,
+    1266.838637977
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "8vxpPzPxgsdDu5iawQXCVETrYGrH7AFbzfxcqouMjmiz",
+   "name": "GTFS / SOL",
+   "reported_usd": 133302.4894,
+   "trades_1h": 0,
+   "api_balances": [
+    180872.326919,
+    1155.445466869
+   ],
+   "vault_balances": [
+    4.5e-05,
+    2.88e-07
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD",
+   "name": "PINO / SOL",
+   "reported_usd": 135542.5104,
+   "trades_1h": 195,
+   "api_balances": [
+    22493006.152286,
+    1166.845854327
+   ],
+   "vault_balances": [
+    22515826.811181,
+    1165.652183647
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "8XaK2NrSqHPvKPEAGb8emmzZn9iRQ2QPcxDcqT8picfW",
+   "name": "LAURA / WBTC",
+   "reported_usd": 114827.3767,
+   "trades_1h": 154,
+   "api_balances": [
+    44399220.816356,
+    1.22686712
+   ],
+   "vault_balances": [
+    44039104.492441,
+    1.23735089
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "H3ooDs3U1xj96mqWAXNxRVygGWSv5B3pxndCt8nVCZgr",
+   "name": "SANTA / SOL",
+   "reported_usd": 128057.1105,
+   "trades_1h": 0,
+   "api_balances": [
+    1e-05,
+    3.0005e-05
+   ],
+   "vault_balances": [
+    0.270721,
+    1e-09
+   ],
+   "verdict_api": "mirage",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "EWhJZaM3t89x8d8wUJ5WrP1TMW8CBFJuySF837EBD5Wo",
+   "name": "SKYNET / SOL",
+   "reported_usd": 127984.891,
+   "trades_1h": 178,
+   "api_balances": [
+    8979781.363496,
+    1907.02326788
+   ],
+   "vault_balances": [
+    8979779.865604,
+    1906.512089214
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN",
+   "name": "ANSEM / SOL",
+   "reported_usd": 101892.4629,
+   "trades_1h": 116,
+   "api_balances": [
+    3017935.005669,
+    898.506213653
+   ],
+   "vault_balances": [
+    3017942.655469,
+    898.504027972
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "2KB3i5uLKhUcjUwq3poxHpuGGqBWYwtTk5eG9E5WnLG6",
+   "name": "TETSUO / SOL",
+   "reported_usd": 101969.0158,
+   "trades_1h": 40,
+   "api_balances": [
+    341451137.446694,
+    883.159690692
+   ],
+   "vault_balances": [
+    341451137.446694,
+    883.159690692
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
+   "name": "SOL / USDC",
+   "reported_usd": 93964.4622,
+   "trades_1h": 1312,
+   "api_balances": [
+    542.431351188,
+    62468.246265
+   ],
+   "vault_balances": [
+    188.322253813,
+    82919.679273
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "HqMHtLtocFD9VmszrkveZnQhn566TaUcmw4ueBhfUrGh",
+   "name": "CatFi / SOL",
+   "reported_usd": 0.001656627722,
+   "trades_1h": 0,
+   "api_balances": [
+    5e-05,
+    3.0001e-05
+   ],
+   "vault_balances": [
+    0.166473,
+    9e-09
+   ],
+   "verdict_api": "reports nothing",
+   "verdict_chain": "reports nothing"
+  },
+  {
+   "pool": "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR",
+   "name": "SOL / USDC",
+   "reported_usd": 93321.0548,
+   "trades_1h": 3610,
+   "api_balances": [
+    1220.36907193,
+    22715.531143
+   ],
+   "vault_balances": [
+    1221.990945006,
+    22708.580538
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "4PdmcQB1K5KR6ArpTLX7RtPyv27tDMnn8jopxGtWdE33",
+   "name": "AssCoin / SOL",
+   "reported_usd": 87915.835,
+   "trades_1h": 0,
+   "api_balances": [
+    180590785.968419,
+    758.285128029
+   ],
+   "vault_balances": [
+    0.006418,
+    2.9e-08
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "mirage"
+  },
+  {
+   "pool": "GzD1bgpX6H94AEvU1o9TNiZikxbxntJeax3vayXckQep",
+   "name": "BROK / AgenC",
+   "reported_usd": 80871.8816,
+   "trades_1h": 153,
+   "api_balances": [
+    83645709.617146,
+    13462370.276009
+   ],
+   "vault_balances": [
+    83606676.018542,
+    13469067.138984
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "4MuMsXshDf9ZEqcQNDMfjPrhwHMLzWwvTSr7F9wkiNBU",
+   "name": "CHADMAS / SOL",
+   "reported_usd": 1861.2575,
+   "trades_1h": 8,
+   "api_balances": [
+    861534371.390786,
+    7.396616192
+   ],
+   "vault_balances": [
+    861375102.463052,
+    7.401271215
+   ],
+   "verdict_api": "thin",
+   "verdict_chain": "thin"
+  },
+  {
+   "pool": "HhN1pADs9BAcDfttwcUdtW4Vx8KMnMzousm7LzKiWsbQ",
+   "name": "TENEO / SOL",
+   "reported_usd": 0.0058,
+   "trades_1h": 0,
+   "api_balances": [
+    29.57851,
+    3.0007e-05
+   ],
+   "vault_balances": [
+    0.048133,
+    5e-09
+   ],
+   "verdict_api": "reports nothing",
+   "verdict_chain": "reports nothing"
+  },
+  {
+   "pool": "9WTHZuyJwCXwxKaunPaowBwv3iFdBGeEuBS9GykLPHmp",
+   "name": "SAKURA / SOL",
+   "reported_usd": 89217.5515,
+   "trades_1h": 1140,
+   "api_balances": [
+    54568587.327586,
+    770.780036814
+   ],
+   "vault_balances": [
+    54461189.944833,
+    772.514037266
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "4JAnKFddd5fFTk5PxDj3PpTWJuTEfSWQEjZJcgKQ9KwW",
+   "name": "e/acc / SOL",
+   "reported_usd": 65935.8805,
+   "trades_1h": 132,
+   "api_balances": [
+    159123926.198969,
+    560.826672023
+   ],
+   "vault_balances": [
+    159123186.852589,
+    560.829428787
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "6Pqg6b1BkrzqCc3AT6RqrxzzrNoB6axWSVjNppSJPPrc",
+   "name": "VAR / SOL",
+   "reported_usd": 0.001677938543,
+   "trades_1h": 0,
+   "api_balances": [
+    0.306748,
+    3.0006e-05
+   ],
+   "vault_balances": [
+    0.063311,
+    5e-09
+   ],
+   "verdict_api": "reports nothing",
+   "verdict_chain": "reports nothing"
+  },
+  {
+   "pool": "D5Pd1MmzDCjb6QsG5zL8JtfVzYkeiVRATy8oDgiPjg6X",
+   "name": "XPAY / SOL",
+   "reported_usd": 0.001660870303,
+   "trades_1h": 0,
+   "api_balances": [
+    1e-05,
+    3.0005e-05
+   ],
+   "vault_balances": [
+    0.016059,
+    1.7e-08
+   ],
+   "verdict_api": "reports nothing",
+   "verdict_chain": "reports nothing"
+  },
+  {
+   "pool": "Fes9n1myNZ9c275DJSeq5bD3WrGFAwy8Z3j2a2o7eEgZ",
+   "name": "FOLIO / SOL",
+   "reported_usd": 0.001521100222,
+   "trades_1h": 0,
+   "api_balances": [
+    13.800444,
+    2.1e-08
+   ],
+   "vault_balances": [
+    0.0392,
+    8e-09
+   ],
+   "verdict_api": "reports nothing",
+   "verdict_chain": "reports nothing"
+  },
+  {
+   "pool": "4CdF2c9ospY2dKKuonv7qgL1iUNMyujVJhcWZmWVz238",
+   "name": "CatFi / SOL",
+   "reported_usd": 32262.5107,
+   "trades_1h": 866,
+   "api_balances": [
+    124194081.420587,
+    279.297609309
+   ],
+   "vault_balances": [
+    124180776.223534,
+    279.327609309
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "HyKbc1vUxNL9xJC2Q44qdGiuKC1Ey95KNdokfHivrFnZ",
+   "name": "PUMP / USDC",
+   "reported_usd": 43854.4727,
+   "trades_1h": 914,
+   "api_balances": [
+    5270105.658906,
+    29324.696122
+   ],
+   "vault_balances": [
+    5297289.388789,
+    29250.426938
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "F1r3oqnaeTEAqgRrsyyZEnhexf8nQWtQhyhKwgdMpHNe",
+   "name": "CLANKER / SOL",
+   "reported_usd": 53677.3753,
+   "trades_1h": 148,
+   "api_balances": [
+    45263477.170342,
+    538.459749994
+   ],
+   "vault_balances": [
+    45264677.170342,
+    538.449336315
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "2bvAvSgzeyPhDHcANU4bqWXhQyDkeUBfsKNysqMRLybz",
+   "name": "e/opt / SOL",
+   "reported_usd": 39239.8409,
+   "trades_1h": 11718,
+   "api_balances": [
+    117622921.270917,
+    328.377315427
+   ],
+   "vault_balances": [
+    117257065.36485,
+    329.501354131
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "84ur2ZfNvubS6cw8WzRGFfiUQLioYw7c81NuR7ctfsh7",
+   "name": "DMR / SOL",
+   "reported_usd": 56478.141,
+   "trades_1h": 897,
+   "api_balances": [
+    63517063.991567,
+    482.500129419
+   ],
+   "vault_balances": [
+    62997899.347507,
+    486.709687015
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "9Sa4aiB1XG9gZzcTPTcMduvgg3guE53PbyJQSZ6oyT2V",
+   "name": "bun / SOL",
+   "reported_usd": 39676.8654,
+   "trades_1h": 93,
+   "api_balances": [
+    62539980.769329,
+    335.90980291
+   ],
+   "vault_balances": [
+    62535759.14668,
+    335.934817224
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "HEfCgvrxoHKZziu2kZL98oqQudbNBkFSHsUMyWMEW1xT",
+   "name": "pixel / SOL",
+   "reported_usd": 35041.0606,
+   "trades_1h": 788,
+   "api_balances": [
+    68335268.637521,
+    292.267666171
+   ],
+   "vault_balances": [
+    68351230.799106,
+    292.298494435
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "FnHWfV49ywCtGCDTyf34AVN8BiXxcgXUKqLctkrkP1gQ",
+   "name": "JIMMY / SOL",
+   "reported_usd": 35753.4194,
+   "trades_1h": 102,
+   "api_balances": [
+    128618574.435381,
+    299.731181138
+   ],
+   "vault_balances": [
+    128640158.49967,
+    299.693439201
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "91b1aAtR5vYuc1EDYcAWQg8gvFWbdLCKpLzKFZQp3nPE",
+   "name": "INSCRIBOOR / WBTC",
+   "reported_usd": 36563.0022,
+   "trades_1h": 18,
+   "api_balances": [
+    64903557.907829,
+    0.39029172
+   ],
+   "vault_balances": [
+    64903557.907829,
+    0.39171838
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  },
+  {
+   "pool": "FXKT46S6or8Y9UgFoEBCHNfRZZH5rqGzFcWmgcMEwthw",
+   "name": "Achi / SOL",
+   "reported_usd": 29919.7875,
+   "trades_1h": 270,
+   "api_balances": [
+    110207704.152859,
+    249.775480947
+   ],
+   "vault_balances": [
+    110073675.879574,
+    250.104543128
+   ],
+   "verdict_api": "backed",
+   "verdict_chain": "backed"
+  }
+ ]
+}
