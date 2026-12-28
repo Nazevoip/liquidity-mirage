@@ -9,6 +9,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -24,12 +25,15 @@ if os.path.exists(_env):
 PRO_KEY = os.environ.get("COINGECKO_PRO_API_KEY", "").strip()
 DEMO_KEY = os.environ.get("COINGECKO_DEMO_API_KEY", "").strip()
 
+if os.environ.get("CG_MODE", "").strip() == "public":  # test the keyless path on purpose
+    PRO_KEY = DEMO_KEY = ""
+
 if PRO_KEY:
     MODE, BASE, HEADER, KEY, GAP = "pro", "https://pro-api.coingecko.com/api/v3", "x-cg-pro-api-key", PRO_KEY, 0.2
 elif DEMO_KEY:
     MODE, BASE, HEADER, KEY, GAP = "demo", "https://api.coingecko.com/api/v3", "x-cg-demo-api-key", DEMO_KEY, 2.1
 else:
-    MODE, BASE, HEADER, KEY, GAP = "public", "https://api.coingecko.com/api/v3", None, None, 2.5
+    MODE, BASE, HEADER, KEY, GAP = "public", "https://api.coingecko.com/api/v3", None, None, 6.5
 
 # Keyless onchain data comes from GeckoTerminal's public API, which is CoinGecko's own
 # onchain API with the same response format as /onchain on the paid API.
@@ -70,6 +74,25 @@ def onchain(path, **params):
 def api(path, **params):
     q = ("?" + urllib.parse.urlencode(params)) if params else ""
     return _get(BASE + path + q)
+
+
+def fall_back_if_refused():
+    """If the paid key is refused (expired or downgraded), carry on with the Demo key or no key."""
+    global MODE, BASE, HEADER, KEY, GAP, ONCHAIN
+    if MODE != "pro":
+        return
+    try:
+        onchain("/pools/megafilter", networks="solana", page=1)
+        return
+    except urllib.error.HTTPError as e:
+        if e.code not in (400, 401, 402, 403):
+            raise
+        log("paid key refused with HTTP", e.code, "- using", "the Demo key" if DEMO_KEY else "keyless endpoints")
+    BASE = "https://api.coingecko.com/api/v3"
+    if DEMO_KEY:
+        MODE, HEADER, KEY, GAP, ONCHAIN = "demo", "x-cg-demo-api-key", DEMO_KEY, 2.1, BASE + "/onchain"
+    else:
+        MODE, HEADER, KEY, GAP, ONCHAIN = "public", None, None, 6.5, "https://api.geckoterminal.com/api/v2"
 
 
 def simple_price(ids):

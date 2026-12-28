@@ -40,13 +40,20 @@
     $("#big").textContent = "Could not load today's data.";
   });
 
+  // Set only when the "biggest" list is an earlier ranking whose pools were read again today.
+  function listDate(d) {
+    const day = d && d.leaderboard_as_of;
+    if (!day || day === d.generated_at.slice(0, 10)) return "";
+    return new Date(day + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  }
+
   function renderHero(d) {
     const t = d.totals;
     const when = new Date(d.generated_at);
     $("#updated").textContent = "updated " + when.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }) + " UTC";
-    const L = d.leaderboard, A = d.above_biggest_backed;
+    const L = d.leaderboard, A = d.above_biggest_backed, asOf = listDate(d);
     if (L && L.pools_checked) {
-      $("#big").innerHTML = `The ${L.pools_checked} Solana pools with the most reported liquidity claim <span class="n crit">${money(L.reported_usd)}</span>. Their vaults hold <span class="n">${money(L.backed_usd)}</span> in assets with a market price.` +
+      $("#big").innerHTML = `The ${L.pools_checked} Solana pools with the most reported liquidity${asOf ? " on " + asOf : ""} claim <span class="n crit">${money(L.reported_usd)}</span>. Their vaults hold <span class="n">${money(L.backed_usd)}</span> in assets with a market price.` +
         (A ? `<span class="big2">${A.complete ? "" : "At least "}<span class="n">${A.pools.toLocaleString("en-US")}</span> pools report more liquidity than the largest backed pool we found (${esc(A.name)}, ${money(A.threshold_usd)}).</span>` : "");
     } else {
       $("#big").innerHTML = `Of <span class="n">${money(t.reported_usd)}</span> reported in the ${t.pools_checked} pools we checked, <span class="n crit">${money(t.mirage_usd)}</span> (${pct(t.mirage_share)}) sits in pools that are less than 5% backed.`;
@@ -62,7 +69,7 @@
   function renderKpis(t) {
     const L = data && data.leaderboard;
     const k = L && L.pools_checked ? [
-      [`Top ${L.pools_checked} by reported liquidity`, money(L.reported_usd), `${L.pools_mirage} of ${L.pools_checked} are mirages`],
+      [`Top ${L.pools_checked} by reported liquidity${listDate(data) ? ", " + listDate(data) : ""}`, money(L.reported_usd), `${L.pools_mirage} of ${L.pools_checked} are mirages`],
       ["Backed in those vaults", money(L.backed_usd), pct(L.reported_usd ? L.backed_usd / L.reported_usd : 0) + " of what they report"],
       [`${t.pools_checked} most-traded pools`, money(t.reported_usd), "reported liquidity"],
       ["Mirage share, most-traded", pct(t.mirage_share), `${t.pools_mirage} pools · ${money(t.mirage_usd)}`],
@@ -155,7 +162,7 @@
   document.querySelectorAll(".lists button").forEach((b) => b.addEventListener("click", () => {
     which = b.dataset.l; limit = 40;
     document.querySelectorAll(".lists button").forEach((x) => x.setAttribute("aria-selected", x === b));
-    $("#poolsTitle").textContent = which === "biggest" ? "Pools with the most reported liquidity on Solana" : "Most-traded pools, largest reported liquidity first";
+    $("#poolsTitle").textContent = which === "biggest" ? "Pools with the most reported liquidity on Solana" + (listDate(data) ? " (list from " + listDate(data) + ")" : "") : "Most-traded pools, largest reported liquidity first";
     renderRows();
   }));
   $("#more").addEventListener("click", () => { limit += 40; renderRows(); });

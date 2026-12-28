@@ -58,10 +58,11 @@ def mint_of(rel):
     return rel["data"]["id"].split("_", 1)[1]
 
 
-def collect_pools():
+def collect_pools(saved=None):
     """Two lists of pools.
 
     leaderboard: the Solana pools with the most reported liquidity (Megafilter, Analyst plan).
+        Without that plan, the same pools as in the last full ranking (`saved`), read again today.
     active: the pools people actually see and trade: most volume, most transactions, trending.
     """
     pools, leader, active = {}, [], []
@@ -78,6 +79,10 @@ def collect_pools():
             add(cg.onchain("/pools/megafilter", networks="solana", sort="reserve_in_usd_desc", page=page), leader)
         for page in range(1, ACTIVE_PAGES + 1):
             add(cg.onchain("/pools/megafilter", networks="solana", sort="h24_volume_usd_desc", page=page), active)
+    elif saved:
+        for i in range(0, len(saved), 30):
+            add(cg.onchain("/networks/solana/pools/multi/" + ",".join(saved[i:i + 30])), leader)
+        leader.sort(key=lambda a: f(pools[a]["attributes"].get("reserve_in_usd")), reverse=True)
     for page in range(1, 4):
         add(cg.onchain("/networks/solana/trending_pools", page=page), active)
     for page in range(1, 11 if cg.MODE != "pro" else 4):
@@ -257,11 +262,12 @@ def money(v):
     return f"${v:,.0f}"
 
 
-def recap(day, active_rows, totals, leader, above, biggest):
+def recap(day, active_rows, totals, leader, above, biggest, as_of=None):
     lines = [day + ":"]
     if leader and leader["pools_checked"]:
+        which = f" on {as_of}" if as_of and as_of != day else ""
         lines.append(
-            f"the {leader['pools_checked']} Solana pools with the most reported liquidity claim {money(leader['reported_usd'])}; "
+            f"the {leader['pools_checked']} Solana pools with the most reported liquidity{which} claim {money(leader['reported_usd'])}; "
             f"their vaults hold {money(leader['backed_usd'])} in assets with an independent CoinGecko price, and {leader['pools_mirage']} of them are mirages (under 5% backed)."
         )
     if above and biggest:
@@ -286,8 +292,20 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     now = dt.datetime.now(dt.timezone.utc)
 
+    day = now.strftime("%Y-%m-%d")
+
+    cg.fall_back_if_refused()
     cg.log("mode:", cg.MODE)
-    pools, leader_ids, active_ids = collect_pools()
+    list_path = os.path.join(args.out, "leaderboard.json")
+    saved = {}
+    if cg.MODE != "pro" and os.path.exists(list_path):
+        with open(list_path, encoding="utf-8") as fh:
+            saved = json.load(fh)
+    pools, leader_ids, active_ids = collect_pools(saved.get("pools"))
+    as_of = (day if cg.MODE == "pro" else saved.get("as_of")) if leader_ids else None
+    if cg.MODE == "pro" and leader_ids:
+        with open(list_path, "w", encoding="utf-8") as fh:
+            json.dump({"as_of": day, "pools": leader_ids}, fh, indent=1)
     cg.log("pools:", len(pools), "leaderboard:", len(leader_ids), "active:", len(active_ids))
     mints = set()
     for p in pools.values():
@@ -338,15 +356,15 @@ def main():
         above["pool"] = biggest["pool"]
         above["name"] = biggest["name"]
         above["dex"] = biggest["dex"]
-    day = now.strftime("%Y-%m-%d")
     out = {
         "generated_at": now.isoformat(timespec="seconds"),
         "data_mode": cg.MODE,
         "min_reserve_usd": MIN_RESERVE,
         "totals": totals,
         "leaderboard": leader,
+        "leaderboard_as_of": as_of,
         "above_biggest_backed": above,
-        "recap": recap(day, active_rows, totals, leader, above, biggest),
+        "recap": recap(day, active_rows, totals, leader, above, biggest, as_of),
         "pools": rows,
         "calls": {"coingecko": cg.calls["count"], "solana_rpc": solana.calls["count"]},
     }
@@ -362,6 +380,7 @@ def main():
     entry = {"date": day, **{k: totals[k] for k in ("pools_checked", "reported_usd", "backed_usd", "mirage_usd", "thin_usd", "pools_mirage", "pools_thin", "mirage_share")}}
     if leader:
         entry["leaderboard"] = {k: leader[k] for k in ("pools_checked", "reported_usd", "backed_usd", "pools_mirage")}
+        entry["leaderboard"]["as_of"] = as_of
     if above:
         entry["pools_above_biggest_backed"] = above["pools"]
     hist.append(entry)

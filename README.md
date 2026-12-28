@@ -87,7 +87,7 @@ python scanner/scan.py      # writes docs/data/latest.json and history.json
 python -m http.server 8000 --directory docs
 ```
 
-Python 3.10+ and no third-party packages. With no key, the scanner uses keyless public endpoints and is slow; with an Analyst key it also uses Megafilter.
+Python 3.10+ and no third-party packages. With no key, the scanner uses keyless public endpoints and is slow; with an Analyst key it also uses Megafilter. If the paid key is refused (for example, it expired), the scan switches to the Demo key or to the keyless endpoints by itself: it reads again the pools of the last full ranking, saved in `docs/data/leaderboard.json`, shows that date, and skips the count of pools above the largest backed one. Set `CG_MODE=public` to test this path.
 
 The GitHub Action in `.github/workflows/scan.yml` runs the scan every day at 06:15 UTC and commits the new data. GitHub Pages serves `docs/`. Add the key as the repository secret `COINGECKO_PRO_API_KEY` (or `COINGECKO_DEMO_API_KEY`), and optionally `SOLANA_RPC_URL`.
 
